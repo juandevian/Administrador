@@ -1,0 +1,199 @@
+﻿Public Class FrmCarpetas
+#Region "Definiciones"
+    ' Herencia
+    Inherits PanIU.FrmFormInterface
+    Implements IPanoramaIU
+    ' Enumeradores
+    Private Enum EnuValidEntrada As Integer
+        enuNombre = 0
+        enuNomTer
+    End Enum
+    ' 
+    Private MdrwTipoNomTer() As DataRow = Nothing
+    Private MobjObjetoForma As ClsCarpeta = Nothing
+#End Region
+#Region "Constructores"
+    Friend Sub New(ByVal aobjCarpeta As ClsCarpeta)
+        InitializeComponent()
+        HenuIdFormulario = EnuIdFormularios.enuCarpetas
+        MobjObjetoForma = aobjCarpeta
+    End Sub
+#End Region
+#Region "Implementa interfaz Panorama"
+    Protected Overrides Sub SLoad() Implements IPanoramaIU.SLoad
+        SCargueForma(EnuEstForDesGrabar.enuDescargue,
+                EnuBBHABotBHAdicionales.None, 2,
+                Nothing, txtNombreCarpeta)
+    End Sub
+
+    Protected Overrides Sub SInicialiceObjeto() Implements IPanoramaIU.SInicialiceObjeto
+        If IsNothing(MobjObjetoForma) Then
+            If EnuEstiloEdicion = EnuEstilosEdicion.enuCreando Then
+                MobjObjetoForma = GobjAdministrador.FobjNuevaCarpeta
+            End If
+        End If
+        ObjObjetoFrm = MobjObjetoForma
+    End Sub
+
+    Protected Overrides Sub SInicialiceControles() Implements IPanoramaIU.SInicialiceControles
+        MyBase.SInicialiceControles()
+        MdrwTipoNomTer = ClsAdministrador.FdrwConstantesPan(
+                EnuGrupoConstantesPanDef.enuTipoNomTercero)
+        SPuebleComboBox(MdrwTipoNomTer, "Dato", cboNomTer)
+        '
+        StcValidaControl(EnuValidEntrada.enuNombre) = lblNombreCarpeta
+        StcValidaControl(EnuValidEntrada.enuNomTer) = lblNomTer
+        '
+        bttAceptar.TabIndex = 9
+        bttCancelar.TabIndex = 10
+    End Sub
+
+    Protected Overrides Sub SMuestreDatos() Implements IPanoramaIU.SMuestreDatos
+        txtIdCarpeta.Text = MobjObjetoForma.ObjIdCarpetaShr.ToString
+        chkActiva.Checked = MobjObjetoForma.ObjEstaActivaBln.ObjValorPro
+        txtNombreCarpeta.Text = MobjObjetoForma.ObjNombreStr.ObjValorPro
+        cboNomTer.SelectedIndex = GenuTipoNomTer
+        Me.Text = My.Resources.Carpeta & My.Resources.DosPuntosEspacio
+        If Not String.IsNullOrEmpty(txtIdCarpeta.Text) Then
+            Me.Text &= txtIdCarpeta.Text & My.Resources.Guion & txtNombreCarpeta.Text
+        End If
+        SValide()
+    End Sub
+
+    Protected Overrides Sub SRegistre() Implements IPanoramaIU.SRegistre
+        With MobjObjetoForma
+            .ObjIdCarpetaShr.ObjValorPro = txtIdCarpeta.Text
+            .ObjNombreStr.ObjValorPro = txtNombreCarpeta.Text
+            .ObjEstaActivaBln.ObjValorPro = chkActiva.Checked
+            GenuTipoNomTer = cboNomTer.SelectedIndex
+        End With
+    End Sub
+
+    Protected Overrides Sub SValide() Implements IPanoramaIU.SValide
+        With MobjObjetoForma
+            StcValidValido(EnuValidEntrada.enuNombre) = .ObjNombreStr.BlnEsValido
+            StcValidValido(EnuValidEntrada.enuNomTer) = GenuTipoNomTer > EnuTipoNomTercero.None
+        End With
+        ' Para todas las formas
+        SHabiliteBotones()
+    End Sub
+
+    Protected Overrides Sub SVacie() Implements IPanoramaIU.SVacie
+        '
+    End Sub
+#End Region
+#Region "Procedimientos invalidantes"
+    Protected Overrides Function FblnCrear() As Boolean
+        chkActiva.Checked = True
+        Return MyBase.fblnCrear()
+    End Function
+
+    Protected Overrides Sub SCancele()
+        If henuOperacionEnForma <> enuOpeEnFor.enuConsultando Then
+            With MobjObjetoForma
+                If .enuEstadoActualizacion <> enuEstadoObjetoDef.enuConsultando Then
+                    If fblnEstanTodosBien() AndAlso .blnTengoCambios Then
+                        Dim lstrMensaje As String = "Los datos de la Carpeta han cambiado!" & vbCrLf &
+                                "Desea guardar los cambios?"
+                        If MsgBox(lstrMensaje, vbYesNo, "Aceptar Cambios") = vbYes Then
+                            If .enuEstadoActualizacion = enuEstadoObjetoDef.enuCreando Then
+                                MobjObjetoForma.objPadre.sAdicioneCarpeta(MobjObjetoForma)
+                            ElseIf .enuEstadoActualizacion = enuEstadoObjetoDef.enuModificando Then
+                                .sActualice(True)
+                            End If
+                        Else
+                            If .enuEstadoActualizacion = enuEstadoObjetoDef.enuModificando Then
+                                .sNormaliceEstado(True)
+                            End If
+                        End If
+                    Else
+                        .sNormaliceEstado(True)
+                    End If
+                End If
+            End With
+        End If
+        MyBase.sCancele()
+    End Sub
+
+    Protected Overrides Sub SGuarde()
+        sRegistre()
+        sValide()
+        If fblnEstanTodosBien() Then
+            If objObjetoFrm.blnTengoCambios Then
+                If henuOperacionEnForma = enuOpeEnFor.enuCreando Then
+                    ClsAdministrador.SAdicioneCarpeta(MobjObjetoForma)
+                Else
+                    MobjObjetoForma.sActualice(True)
+                End If
+            End If
+            sFinaliceOperacion()
+            eCerrarClick(Me, Nothing)
+        End If
+    End Sub
+#End Region
+#Region "Procedimientos Propios"
+
+#End Region
+#Region "Captura Eventos Controles"
+    Private Sub ELoad(sender As Object, e As System.EventArgs) Handles Me.Load
+        SLoad()
+    End Sub
+
+    Private Sub Ectl_Validating(ByVal sender As Object, e As System.ComponentModel.CancelEventArgs) Handles _
+                txtIdCarpeta.Validating, txtNombreCarpeta.Validating, chkActiva.Validating,
+                cboNomTer.Validating
+        Try
+            With MobjObjetoForma
+                Select Case True
+                    Case sender.Equals(txtIdCarpeta)
+                        .ObjIdCarpetaShr.ObjValorPro = txtIdCarpeta.Text
+                    Case sender.Equals(txtNombreCarpeta)
+                        .ObjNombreStr.ObjValorPro = txtNombreCarpeta.Text
+                    Case sender.Equals(chkActiva)
+                        .ObjEstaActivaBln.ObjValorPro = chkActiva.Checked
+                    Case sender.Equals(cboNomTer)
+                        GenuTipoNomTer = cboNomTer.SelectedIndex
+                End Select
+            End With
+            SMuestreDatos()
+        Catch ex As PanLException
+            ClsPanorama.SProceseExcepcion(ex, ex.NumeroErr)
+        Catch ex As PanDatException
+            ClsPanorama.SProceseExcepcion(ex, ex.NumeroErr)
+        Catch ex As Exception
+            ClsPanorama.SProceseExcepcion(ex)
+        End Try
+        SProceseMensaje()
+        If GobjMensaje.BlnHayMensaje Then
+            If Not BlnSinConexion Then
+                If HenuOperacionEnForma = EnuOpeEnFor.enuConsultando Then
+                    SRefresqueFrm()
+                End If
+            End If
+        End If
+    End Sub
+
+    Private Sub Txt_Focus(ByVal sender As Object, ByVal e As System.EventArgs) Handles txtIdCarpeta.GotFocus,
+            txtNombreCarpeta.GotFocus
+        sender.SelectAll()
+    End Sub
+
+    Private Sub Txt_LostFocus(sender As Object, e As EventArgs)
+        If FblnEstanTodosBien() Then
+            bttAceptar.Focus()
+        End If
+    End Sub
+
+    Private Sub Chk_CheckedChanged() Handles chkActiva.CheckedChanged
+        MobjObjetoForma.ObjEstaActivaBln.ObjValorPro = chkActiva.Checked
+    End Sub
+
+    Private Sub Efrm_Unload() Handles HfrmBusqueda.FormClosed
+        If GblnOK Then
+            txtIdCarpeta.Text = HfrmBusqueda.StrResultadoBusqueda
+            Ectl_Validating(txtIdCarpeta, Nothing)
+        End If
+        HfrmBusqueda = Nothing
+    End Sub
+#End Region
+End Class

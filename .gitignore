@@ -1,0 +1,151 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Bb]in/
+[Oo]bj/
+build/
+
+# Visual Studio cache/options
+*.VC.db
+*.VC.VC.opendb
+
+# Rider
+.idea/
+*.sln.iml
+
+# Resharper
+_ReSharper*/
+*.ReSharper.user
+
+# NuGet
+*.nupkg
+packages/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# MSBuild
+*.log
+*.tlog
+*.lastbuildstate
+*.builds
+
+# Publish output
+publish/
+*.Publish.xml
+
+# Web
+node_modules/
+wwwroot/dist/
+wwwroot/lib/
+
+# User secrets
+secrets.json
+secrets.*
+*.secret
+appsettings.*.Secret.json
+
+# Environment files
+.env
+.env.*
+env.local
+.envrc
+
+# Certificates, keys and keystores
+*.pfx
+*.p12
+*.key
+*.pem
+*.cer
+*.der
+keystore.jks
+*.jks
+
+# SSH keys
+id_rsa*
+id_dsa*
+
+# Windows
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Logs
+*.log
+logs/
+
+# Test results
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+# JetBrains
+.idea/
+*.iml
+
+# Rider caches
+.idea/
+*.sln.DotSettings.user
+
+# Database files
+*.mdf
+*.ldf
+*.sqlite
+*.db
+
+# LocalDB
+*.mdf
+
+# IIS Express
+/.vs/**/applicationhost.config
+
+# Azure
+.publishsettings
+.azurepubxml
+
+# Docker
+Dockerfile
+docker-compose.override.yml
+docker-compose.*.yml
+
+# Credentials and API keys
+*.credentials
+*.apikey
+api_keys.txt
+credentials.json
+
+# VS Code
+.vscode/
+
+# Generated files
+*.generated.cs
+
+# Symbol files
+*.pdb
+
+# Package managers
+.pnpm-debug.log
+npm-debug.log
+yarn-error.log
+
+# Temporary
+tmp/
+temp/
+*.tmp
+
+# Ensure examples/configs are kept if named *.example
+!appsettings.json.example
+!appsettings.Development.json.example
+
+# End of file

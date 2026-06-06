@@ -1,0 +1,555 @@
+﻿Imports System.IO
+Friend Class FrmCentrosUtilidad
+#Region "Definiciones"
+    ' Herencia
+    Inherits OPT.OrionP.PanIU.FrmFormInterface
+    Implements IPanoramaIU
+    ' Enumeradores
+    Private Enum EnuValidEntrada As Integer
+        enuNombre = 0
+        enuIdEmpresa
+        enuIdRepLegal
+        enuCargo
+        enuServidorCorreo
+        enuPuerto
+        enuCtaCorreoOrigen
+        'enuUsuario
+        enuContrasenaCorreo
+        enuMensTanda
+        enuInterTandas
+    End Enum
+
+    Private Enum EnuTipoTercero As Integer
+        None = 0
+        enuCenUtil
+        enuRepLeg
+    End Enum
+    ' 
+    Private WithEvents MfrmLocal As OPT.OrionP.PanIU.FrmFormInterface = Nothing
+    Private MenuTipoTercero As EnuTipoTercero = EnuTipoTercero.None
+    Private ReadOnly MobjObjetoForma As ClsCentroUtilidad = Nothing
+    Private MobjPadre As ClsCarpeta = Nothing
+    Private MblnBuscandoIdEmpresa As Boolean = False
+    Private MimgFirma As Image = Nothing
+    Private MblnFirmaImportada As Boolean = False
+    Private MblnPoblandoCbo As Boolean = False
+#End Region
+#Region "Constructores"
+    Public Sub New(ByVal aobjCentroUtilidad As ClsCentroUtilidad)
+        InitializeComponent()
+        HenuIdFormulario = EnuIdFormularios.enuCentrosutilidad
+        MobjObjetoForma = aobjCentroUtilidad
+    End Sub
+#End Region
+#Region "Implementa interfaz Panorama"
+    Protected Overrides Sub SLoad() Implements IPanoramaIU.SLoad
+        SAdicioneCtlRestringido(bttEnviarCorreo)
+        Dim lcolControlesLlave As New Collection
+        SCargueForma(EnuEstForDesGrabar.enuPermanezca,
+                EnuBBHABotBHAdicionales.None, 10,
+                lcolControlesLlave, txtNombreCenUti)
+    End Sub
+
+    Protected Overrides Sub SInicialiceObjeto() Implements IPanoramaIU.SInicialiceObjeto
+        ObjObjetoFrm = MobjObjetoForma
+        MobjPadre = MobjObjetoForma.ObjPadre
+    End Sub
+
+    Protected Overrides Sub SInicialiceControles() Implements IPanoramaIU.SInicialiceControles
+        MyBase.SInicialiceControles()
+        StcValidaControl(EnuValidEntrada.enuNombre) = lblNombreCenUtil
+        StcValidaControl(EnuValidEntrada.enuIdEmpresa) = lblIdEmpresa
+        StcValidaControl(EnuValidEntrada.enuIdRepLegal) = lblIdRepLegal
+        StcValidaControl(EnuValidEntrada.enuCargo) = lblCargo
+        StcValidaControl(EnuValidEntrada.enuServidorCorreo) = lblServidorDeCorreo
+        StcValidaControl(EnuValidEntrada.enuPuerto) = lblPuerto
+        StcValidaControl(EnuValidEntrada.enuCtaCorreoOrigen) = lblDirCorreoOrigen
+        'StcValidaControl(EnuValidEntrada.enuUsuario) = lblUsuario
+        StcValidaControl(EnuValidEntrada.enuContrasenaCorreo) = lblPassword
+        StcValidaControl(EnuValidEntrada.enuMensTanda) = lblMensajesTanda
+        StcValidaControl(EnuValidEntrada.enuInterTandas) = lblIntervaloTandas
+        '
+        txtCarpeta.Text = MobjPadre.ObjIdCarpetaShr.ObjValorPro & " - " &
+                MobjPadre.ObjNombreStr.ObjValorPro
+        SPuebleCboServidores()
+        SAsigneEtiquetaBtt()
+        '
+        bttAceptar.TabIndex = 5
+        bttCancelar.TabIndex = 6
+    End Sub
+
+    Protected Overrides Sub SMuestreDatos() Implements IPanoramaIU.SMuestreDatos
+        With MobjObjetoForma
+            txtIdCentroUtilidad.Text = .ObjIdCentroUtilShr.ObjValorPro
+            txtIdEmpresa.Text = .ObjIdTerceroCentroUtilDbl.ObjValorPro
+            If .ObjIdTerceroCentroUtilDbl.BlnEsValido Then
+                txtRazonSocial.Text = .ObjTerceroCentroUtilidad.FstrNombreCompleto()
+            Else
+                txtRazonSocial.Text = String.Empty
+            End If
+            txtIdRepLegal.Text = .ObjIdTerceroRepLegalDbl.ObjValorPro
+            txtCargo.Text = .ObjCargoStr.ObjValorPro
+            If .ObjIdTerceroRepLegalDbl.BlnEsValido Then
+                txtNombreRepLegal.Text = .ObjIdTerceroRepLegalDbl.StrNombreRepLegal
+            Else
+                txtNombreRepLegal.Text = String.Empty
+            End If
+            txtNombreCenUti.Text = .ObjNombreCentroUtilStr.ObjValorPro
+            txtServidorCorreo.Text = .ObjServidorSmtpStr.ObjValorPro
+            txtPuerto.Text = .ObjPuertoHostShr.ObjValorPro
+            txtDireccionCorreo.Text = .ObjEmailOrigenStr.ObjValorPro
+            chkRequiereAutent.Checked = .ObjRequiereAutenticacionBln.ObjValorPro
+            txtContrasena.Text = ClsPanorama.FstrContrasena(.ObjContrasenaEMailStr)
+            chkHabilitarSSL.Checked = .ObjHabilitarSslBln.ObjValorPro
+            txtMensajesTanda.Text = .ObjMensajesPorTandaShr.ObjValorPro
+            txtIntervaloTandas.Text = .ObjIntervaloEntreTandasShr.ObjValorPro
+            SEstablezcaSer()
+        End With
+        SCargueFoto()
+        SCargueFirma()
+        Me.Text = My.Resources.CenUtil & My.Resources.DosPuntosEspacio
+        txtCarpeta.Text = MobjPadre.ObjIdCarpetaShr.ObjValorPro & " - " &
+                MobjPadre.ObjNombreStr.ObjValorPro
+        If Not String.IsNullOrEmpty(txtIdCentroUtilidad.Text) Then
+            Me.Text &= txtIdCentroUtilidad.Text & My.Resources.Guion & txtNombreCenUti.Text
+        End If
+        SValide()
+    End Sub
+
+    Protected Overrides Sub SRegistre() Implements IPanoramaIU.SRegistre
+        With MobjObjetoForma
+            .ObjIdCentroUtilShr.ObjValorPro = txtIdCentroUtilidad.Text
+            .ObjIdTerceroCentroUtilDbl.ObjValorPro = txtIdEmpresa.Text
+            .ObjIdTerceroRepLegalDbl.ObjValorPro = txtIdRepLegal.Text
+            .ObjCargoStr.ObjValorPro = txtCargo.Text
+            .ObjNombreCentroUtilStr.ObjValorPro = txtNombreCenUti.Text
+            .ObjServidorSmtpStr.ObjValorPro = txtServidorCorreo.Text
+            .ObjPuertoHostShr.ObjValorPro = txtPuerto.Text
+            .ObjEmailOrigenStr.ObjValorPro = txtDireccionCorreo.Text
+            .ObjRequiereAutenticacionBln.ObjValorPro = chkRequiereAutent.Checked
+            '.ObjNombreUsuarioEmailStr.ObjValorPro = txtUsuario.Text
+            .ObjContrasenaEMailStr.ObjValorPro = ClsPanorama.FstrContrasena(True, txtContrasena.Text)
+            .ObjHabilitarSslBln.ObjValorPro = chkHabilitarSSL.Checked
+            .ObjMensajesPorTandaShr.ObjValorPro = txtMensajesTanda.Text
+            .ObjIntervaloEntreTandasShr.ObjValorPro = txtIntervaloTandas.Text
+        End With
+    End Sub
+
+    Protected Overrides Sub SValide() Implements IPanoramaIU.SValide
+        With MobjObjetoForma
+            StcValidValido(EnuValidEntrada.enuNombre) = .ObjNombreCentroUtilStr.BlnEsValido
+            StcValidValido(EnuValidEntrada.enuIdEmpresa) = .ObjIdTerceroCentroUtilDbl.BlnEsValido
+            StcValidValido(EnuValidEntrada.enuIdRepLegal) = .ObjIdTerceroRepLegalDbl.BlnEsValido
+            StcValidValido(EnuValidEntrada.enuCargo) = .ObjCargoStr.BlnEsValido
+            StcValidValido(EnuValidEntrada.enuServidorCorreo) = .ObjServidorSmtpStr.BlnEsValido
+            StcValidValido(EnuValidEntrada.enuPuerto) = .ObjPuertoHostShr.BlnEsValido
+            StcValidValido(EnuValidEntrada.enuCtaCorreoOrigen) = .ObjEmailOrigenStr.BlnEsValido
+            StcValidValido(EnuValidEntrada.enuContrasenaCorreo) = .ObjContrasenaEMailStr.BlnEsValido
+            StcValidValido(EnuValidEntrada.enuMensTanda) = .ObjMensajesPorTandaShr.BlnEsValido
+            StcValidValido(EnuValidEntrada.enuInterTandas) = .ObjIntervaloEntreTandasShr.BlnEsValido
+        End With
+        ' 
+        SHabiliteBotones()
+        bttEnviarCorreo.Enabled = FblnEstanTodosBien()
+    End Sub
+
+    Protected Overrides Sub SVacie() Implements IPanoramaIU.SVacie
+        txtCarpeta.Text = String.Empty
+        txtIdCentroUtilidad.Text = String.Empty
+        txtRazonSocial.Text = String.Empty
+        txtNombreRepLegal.Text = String.Empty
+        txtCargo.Text = String.Empty
+        MblnFirmaImportada = False
+        MimgFirma = Nothing
+        bttImportarFirma.Enabled = False
+        bttImportarFirma.Text = My.Resources.ImporFirma
+    End Sub
+#End Region
+#Region "Procedimientos invalidantes"
+    Protected Overrides Function FblnDefinioBusqueda() As Boolean
+        Dim lblnDefBus = (HenuOperacionEnForma <> EnuOpeEnFor.enuConsultando)
+        If lblnDefBus Then
+            Dim lstrCamposMostrar() As String = {"IdTercero", "RazonSocial"}
+            Dim lstrCampoBusqueda As String = "RazonSocial"
+            Dim lstrCampoRetornar As String = "IdTercero"
+            Dim lstrTabla As String = "PanTerceros"
+            HfrmBusqueda.SDefinaBusqueda("Nombre Tercero", lstrTabla, lstrCamposMostrar, lstrCampoBusqueda,
+                    lstrCampoRetornar, "")
+        End If
+        Return lblnDefBus
+    End Function
+
+    Protected Overrides Function FblnModificar() As Boolean
+        Dim lblnModificar = MyBase.FblnModificar()
+        SAsigneEtiquetaBtt()
+        Return lblnModificar
+    End Function
+
+    Protected Overrides Sub SCancele()
+        If HenuOperacionEnForma <> EnuOpeEnFor.enuConsultando Then
+            With MobjObjetoForma
+                If .EnuEstadoActualizacion <> EnuEstadoObjetoDef.enuConsultando Then
+                    If MblnFirmaImportada Then
+                        MblnFirmaImportada = False
+                        pcbFirma.Image = Nothing
+                    End If
+                    If FblnEstanTodosBien() AndAlso .BlnTengoCambios Then
+                        Dim lstrMensaje As String = "Los datos del Centro de Utilidad han cambiado!" & vbCrLf &
+                                "Desea guardar los cambios?"
+                        If MsgBox(lstrMensaje, vbYesNo, "Aceptar Cambios") = vbYes Then
+                            If .EnuEstadoActualizacion = EnuEstadoObjetoDef.enuCreando Then
+                                MobjPadre.SAdicioneCentroUtilidad()
+                            ElseIf .EnuEstadoActualizacion = EnuEstadoObjetoDef.enuModificando Then
+                                .SActualice(True)
+                            End If
+                        Else
+                            If .EnuEstadoActualizacion = EnuEstadoObjetoDef.enuModificando Then
+                                .SNormaliceEstado(True)
+                            End If
+                        End If
+                    Else
+                        .SNormaliceEstado(True)
+                    End If
+                End If
+            End With
+        End If
+        MyBase.SCancele()
+        SAsigneEtiquetaBtt()
+    End Sub
+
+    Protected Overrides Sub SGuarde()
+        SRegistre()
+        SValide()
+        If FblnEstanTodosBien() Then
+            If MblnFirmaImportada Then
+                MobjObjetoForma.SEstablezcaFirma(MimgFirma)
+                MblnFirmaImportada = False
+            End If
+            If ObjObjetoFrm.BlnTengoCambios Then
+                If HenuOperacionEnForma = EnuOpeEnFor.enuCreando Then
+                    MobjPadre.SAdicioneCentroUtilidad()
+                Else
+                    MobjObjetoForma.SActualice(True)
+                End If
+            End If
+            SFinaliceOperacion()
+        End If
+    End Sub
+#End Region
+#Region "Procedimientos Propios"
+    Private Sub SCargueFoto()
+        If HenuOperacionEnForma = EnuOpeEnFor.enuConsultando Then
+            If Not IsNothing(MobjObjetoForma.ObjTerceroCentroUtilidad) Then
+                Dim limgImagenAnterios As Image = MobjObjetoForma.ObjTerceroCentroUtilidad.FimgImagenAnterior
+                If Not IsNothing(limgImagenAnterios) Then
+                    pcbFoto.Image = limgImagenAnterios
+                Else
+                    pcbFoto.Image = Nothing
+                End If
+            End If
+            SProceseMensaje()
+        End If
+    End Sub
+    Private Sub SCargueFirma()
+        If HenuOperacionEnForma = EnuOpeEnFor.enuConsultando Then
+            Dim limgFirma As Image = MobjObjetoForma.FimgFirma
+            pcbFirma.Image = limgFirma
+            SProceseMensaje()
+        End If
+    End Sub
+    Private Sub SImporteFirma()
+        pcbFirma.Image = Nothing
+        Me.ofdFirma.Title = My.Resources.SeleccionarFirma
+        Me.ofdFirma.InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures)
+        Me.ofdFirma.Filter = My.Resources.TipoArchFirma
+        Me.ofdFirma.ShowDialog()
+    End Sub
+    Private Sub SElimineFirma()
+        MobjObjetoForma.FblnEliminoFirma()
+        SCargueFirma()
+        SProceseMensaje()
+        SRefresqueFrm()
+    End Sub
+    Private Sub SCaptureTercero()
+        If MsgBox("El Tercero ingresado no existe!" & vbCrLf &
+                "Desa crearlo en este momento?", MsgBoxStyle.YesNo +
+                MsgBoxStyle.Question, "Crear Tercero?") = MsgBoxResult.Yes Then
+            Dim ldblIdTercero = 0.0
+            Select Case MenuTipoTercero
+                Case EnuTipoTercero.enuCenUtil
+                    ldblIdTercero = CType(txtIdEmpresa.Text, Double)
+                Case EnuTipoTercero.enuRepLeg
+                    ldblIdTercero = CType(txtIdRepLegal.Text, Double)
+                Case Else
+                    Stop
+            End Select
+            Dim lobjTercero = ClsPanorama.FobjNuevoTercero(ldblIdTercero)
+            If Not GobjMensaje.BlnHayMensaje Then
+                MfrmLocal = New FrmTerceros With {
+                    .FrmPadre = Me,
+                    .EnuEstiloEdicion = EnuEstilosEdicion.enuCreando,
+                    .ObjObjetoFrm = lobjTercero
+                }
+                MfrmLocal.ShowDialog()
+            End If
+        End If
+        SProceseMensaje()
+    End Sub
+    Private Sub SPuebleCboServidores()
+        Dim lstrServidores As ArrayList = MobjObjetoForma.FstrNombreServidoresCorreo
+        With cboServidorDeCorreo
+            MblnPoblandoCbo = True
+            .Items.Clear()
+            For Each lstrSer As String In lstrServidores
+                .Items.Add(lstrSer)
+            Next
+            MblnPoblandoCbo = False
+            .SelectedIndex = 0
+        End With
+    End Sub
+    Private Sub SAsigneEtiquetaBtt()
+        If HenuOperacionEnForma = EnuOpeEnFor.enuConsultando Then
+            If IsNothing(pcbFirma.Image) Then
+                bttImportarFirma.Text = My.Resources.ImporFirma
+                bttImportarFirma.Enabled = False
+            Else
+                bttImportarFirma.Text = My.Resources.ElimFirma
+                bttImportarFirma.Enabled = True
+            End If
+        Else
+            bttImportarFirma.Text = My.Resources.ImporFirma
+            bttImportarFirma.Enabled = True
+        End If
+    End Sub
+    Private Sub SEstablezcaSer()
+        Dim lstrHost = txtServidorCorreo.Text
+        Dim lentIndiceCbo = 0
+        If cboServidorDeCorreo.Items.Count > 0 Then
+            For i = 0 To cboServidorDeCorreo.Items.Count - 1
+                If MobjObjetoForma.FstrHostCorreo(i) = lstrHost Then
+                    lentIndiceCbo = i
+                    Exit For
+                End If
+            Next
+            If lentIndiceCbo > 0 Then
+                cboServidorDeCorreo.SelectedIndex = lentIndiceCbo
+            Else
+                cboServidorDeCorreo.SelectedIndex = cboServidorDeCorreo.Items.Count - 1
+            End If
+        End If
+    End Sub
+#End Region
+#Region "Captura Eventos Controles"
+    Private Sub ELoad(sender As Object, e As System.EventArgs) Handles Me.Load
+        SLoad()
+    End Sub
+    Private Sub Etxt_KeyDown(sender As Object, e As KeyEventArgs) Handles txtIdEmpresa.KeyDown,
+            txtIdRepLegal.KeyDown
+        Select Case True
+            Case sender.Equals(txtIdEmpresa)
+                If e.KeyCode = Keys.B Then
+                    MblnBuscandoIdEmpresa = True
+                    EBuscarClick(Me, Nothing)
+                End If
+            Case sender.Equals(txtIdRepLegal)
+                If e.KeyCode = Keys.B Then
+                    MblnBuscandoIdEmpresa = False
+                    EBuscarClick(Me, Nothing)
+                End If
+        End Select
+    End Sub
+    Private Sub Ectl_Validating(ByVal sender As Object, e As System.ComponentModel.CancelEventArgs) Handles _
+            txtNombreCenUti.Validating, txtIdEmpresa.Validating, txtIdRepLegal.Validating,
+            txtDireccionCorreo.Validating,
+            txtContrasena.Validating, txtServidorCorreo.Validating,
+            txtPuerto.Validating, txtMensajesTanda.Validating, txtIntervaloTandas.Validating,
+            txtCargo.Validating
+        Try
+            With MobjObjetoForma
+                Select Case True
+                    Case sender.Equals(txtNombreCenUti)
+                        .ObjNombreCentroUtilStr.ObjValorPro = txtNombreCenUti.Text
+                    Case sender.Equals(txtIdEmpresa)
+                        .ObjIdTerceroCentroUtilDbl.ObjValorPro = txtIdEmpresa.Text
+                        If Not String.IsNullOrEmpty(txtIdEmpresa.Text) AndAlso
+                                Not .ObjIdTerceroCentroUtilDbl.BlnExisteTercero Then
+                            MenuTipoTercero = EnuTipoTercero.enuCenUtil
+                            SCaptureTercero()
+                        End If
+                    Case sender.Equals(txtIdRepLegal)
+                        .ObjIdTerceroRepLegalDbl.ObjValorPro = txtIdRepLegal.Text
+                        If Not String.IsNullOrEmpty(txtIdRepLegal.Text) AndAlso
+                                Not .ObjIdTerceroRepLegalDbl.BlnExisteTercero Then
+                            MenuTipoTercero = EnuTipoTercero.enuRepLeg
+                            SCaptureTercero()
+                        End If
+                    Case sender.Equals(txtCargo)
+                        .ObjCargoStr.ObjValorPro = txtCargo.Text
+                    Case sender.Equals(txtServidorCorreo)
+                        .ObjServidorSmtpStr.ObjValorPro = txtServidorCorreo.Text
+                    Case sender.Equals(txtPuerto)
+                        .ObjPuertoHostShr.ObjValorPro = txtPuerto.Text
+                    Case sender.Equals(txtDireccionCorreo)
+                        .ObjEmailOrigenStr.ObjValorPro = txtDireccionCorreo.Text
+                    'Case sender.Equals(txtUsuario)
+                    '    .ObjNombreUsuarioEmailStr.ObjValorPro = txtUsuario.Text
+                    Case sender.Equals(txtContrasena)
+                        .ObjContrasenaEMailStr.ObjValorPro = ClsPanorama.FstrContrasena(True, txtContrasena.Text)
+                    Case sender.Equals(txtMensajesTanda)
+                        .ObjMensajesPorTandaShr.ObjValorPro = txtMensajesTanda.Text
+                    Case sender.Equals(txtIntervaloTandas)
+                        .ObjIntervaloEntreTandasShr.ObjValorPro = txtIntervaloTandas.Text
+                End Select
+            End With
+            SMuestreDatos()
+        Catch ex As PanLException
+            ClsPanorama.SProceseExcepcion(ex, ex.NumeroErr)
+        Catch ex As PanDatException
+            ClsPanorama.SProceseExcepcion(ex, ex.NumeroErr)
+        Catch ex As Exception
+            ClsPanorama.SProceseExcepcion(ex)
+            Throw
+        End Try
+        SProceseMensaje()
+        If GobjMensaje.BlnHayMensaje Then
+            If Not BlnSinConexion Then
+                If HenuOperacionEnForma = EnuOpeEnFor.enuConsultando Then
+                    SRefresqueFrm()
+                End If
+            End If
+        End If
+    End Sub
+    Private Sub Etxt_Focus(ByVal sender As Object, ByVal e As System.EventArgs) Handles _
+            txtNombreCenUti.GotFocus, txtIdEmpresa.GotFocus, txtIdRepLegal.GotFocus,
+            txtCargo.GotFocus
+        sender.SelectAll()
+    End Sub
+    Private Sub EmfrmLocal_FormClosed(sender As Object, e As FormClosedEventArgs) Handles MfrmLocal.FormClosed
+        If GblnOK Then
+            Dim lobjTercero As ClsTercero = MfrmLocal.ObjObjetoFrm
+            Dim ldblIdtercero As Double = lobjTercero.ObjIdTerceroDbl.ObjValorPro
+            Select Case MenuTipoTercero
+                Case EnuTipoTercero.enuCenUtil
+                    txtIdEmpresa.Text = ldblIdtercero
+                    Ectl_Validating(txtIdEmpresa, Nothing)
+                Case EnuTipoTercero.enuRepLeg
+                    txtIdRepLegal.Text = ldblIdtercero
+                    Ectl_Validating(txtIdRepLegal, Nothing)
+                Case Else
+                    Stop
+            End Select
+        End If
+    End Sub
+    Private Sub OfdFirma_FileOk(sender As Object, e As System.ComponentModel.CancelEventArgs) Handles ofdFirma.FileOk
+        Dim lblnNohayError = False
+        Try
+            Dim lstmFirma As Stream = ofdFirma.OpenFile
+            Dim llngTamano As Long = lstmFirma.Length
+            If llngTamano > 50000 Then
+                GobjMensaje.SRegistreMensaje("El tamaño máximo permitido de la firma es de 50K." &
+                        " Debe importar una imagen más pequeña!",
+                        EnuSeveridadMen.enuInformacion)
+            End If
+            If Not GobjMensaje.BlnHayMensaje Then
+                MimgFirma = Bitmap.FromStream(lstmFirma)
+                ' Asigno la imagen al control imgFoto de la ventana
+                pcbFirma.Image = MimgFirma
+                lblnNohayError = True
+            End If
+        Catch ex As Exception
+            ClsPanorama.SProceseExcepcion(ex)
+            Throw
+        Finally
+            MblnFirmaImportada = lblnNohayError
+            SProceseMensaje()
+        End Try
+    End Sub
+    Private Sub CboServidorDeCorreo_SelectedIndexChanged(sender As Object, e As EventArgs) Handles cboServidorDeCorreo.SelectedIndexChanged
+        If HenuOperacionEnForma <> EnuOpeEnFor.enuConsultando Then
+            If Not MblnPoblandoCbo Then
+                Dim lentSele = cboServidorDeCorreo.SelectedIndex
+                Select Case lentSele
+                    Case Is = 0
+                        GobjMensaje.SRegistreMensaje("El Servidor seleccionado no es valido",
+                                EnuSeveridadMen.enuInformacion)
+                    Case Is = cboServidorDeCorreo.Items.Count - 1
+                        With MobjObjetoForma
+                            .ObjServidorSmtpStr.ObjValorPro = String.Empty
+                            .ObjPuertoHostShr.ObjValorPro = 0
+                            .ObjRequiereAutenticacionBln.ObjValorPro = True
+                            .ObjHabilitarSslBln.ObjValorPro = True
+                        End With
+                    Case Else
+                        With MobjObjetoForma
+                            .ObjServidorSmtpStr.ObjValorPro = .FstrHostCorreo(lentSele)
+                            .ObjPuertoHostShr.ObjValorPro = .FentPuertoHost(lentSele)
+                            .ObjRequiereAutenticacionBln.ObjValorPro = .FblnRequiereAutenticacion(lentSele)
+                            .ObjHabilitarSslBln.ObjValorPro = .FblnHabilitaSSL(lentSele)
+                        End With
+                End Select
+            End If
+        End If
+        SMuestreDatos()
+    End Sub
+    Private Sub Chk_CheckedChanged(sender As Object, e As EventArgs) Handles chkRequiereAutent.CheckedChanged,
+            chkHabilitarSSL.CheckedChanged
+        If sender.Equals(chkHabilitarSSL) Then
+            MobjObjetoForma.ObjHabilitarSslBln.ObjValorPro = chkHabilitarSSL.Checked
+        ElseIf sender.Equals(chkRequiereAutent) Then
+            MobjObjetoForma.ObjRequiereAutenticacionBln.ObjValorPro = chkRequiereAutent.Checked
+        End If
+        SMuestreDatos()
+    End Sub
+    Private Sub Efrm_FormClosed() Handles HfrmBusqueda.FormClosed
+        If GblnOK Then
+            If MblnBuscandoIdEmpresa Then
+                txtIdEmpresa.Text = HfrmBusqueda.StrResultadoBusqueda
+                Ectl_Validating(txtIdEmpresa, Nothing)
+            Else
+                txtIdRepLegal.Text = HfrmBusqueda.StrResultadoBusqueda
+                Ectl_Validating(txtIdRepLegal, Nothing)
+            End If
+            HfrmBusqueda = Nothing
+        End If
+    End Sub
+    Private Sub BtnImportarFirma_Click(sender As Object, e As EventArgs) Handles bttImportarFirma.Click
+        If HenuOperacionEnForma <> EnuOpeEnFor.enuConsultando Then
+            SImporteFirma()
+        Else
+            If bttImportarFirma.Enabled = True Then
+                SElimineFirma()
+            End If
+        End If
+    End Sub
+    Private Sub BtnEnviarCorreo_Click(sender As Object, e As EventArgs) Handles bttEnviarCorreo.Click
+        Me.Cursor = Cursors.WaitCursor
+        Dim lblnEnvioEmail = False
+        GobjMensaje.SRegistreMensaje("Enviando Mensaje de Prueba!", EnuSeveridadMen.enuInformacion)
+        SProceseMensaje()
+        Dim lstrEmilDest As New ArrayList From {
+            txtDireccionCorreo.Text
+        }
+        Try
+            lblnEnvioEmail = ClsPanorama.FblnEnvioMensaje(lstrEmilDest, My.Resources.SubjeEmail,
+                    My.Resources.MensPrueEmail, "", MobjObjetoForma, MobjObjetoForma.FstrContrasena)
+        Catch ex As PanLException
+            ClsPanorama.SProceseExcepcion(ex)
+        Catch ex As Exception
+            ClsPanorama.SProceseExcepcion(ex)
+        Finally
+            If lblnEnvioEmail Then
+                GobjMensaje.SRegistreMensaje("El Email fue enviado exitosamente!",
+                        EnuSeveridadMen.enuInformacion)
+            End If
+        End Try
+        SProceseMensaje()
+        Me.Cursor = Cursors.Default
+    End Sub
+    Private Sub FrmCentrosUtilidad_FormClosing(sender As Object, e As FormClosingEventArgs) Handles _
+            MyBase.FormClosing
+        If Not IsNothing(MimgFirma) Then
+            MimgFirma.Dispose()
+        End If
+    End Sub
+#End Region
+End Class

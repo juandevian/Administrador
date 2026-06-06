@@ -1,0 +1,763 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AbrirAgrupCosto" xml:space="preserve">
+    <value>Abrir Agrupadores Costo</value>
+  </data>
+  <data name="AbrirAgrupCostoTTT" xml:space="preserve">
+    <value>Abre la Ventana de Agrupadores de Costo para creación, modificación o eliminación.</value>
+  </data>
+  <data name="AbrirCarpeta" xml:space="preserve">
+    <value>Abrir Carpeta</value>
+  </data>
+  <data name="AbrirCarpetaTTT" xml:space="preserve">
+    <value>Abre la Carpeta actual para consulta y modificación.</value>
+  </data>
+  <data name="AbrirCentroUtil" xml:space="preserve">
+    <value>Abrir Centro Utilidad</value>
+  </data>
+  <data name="AbrirCentroUtilTTT" xml:space="preserve">
+    <value>Abre el Centro de Utilidad actual para consulta y modificación.</value>
+  </data>
+  <data name="AbrirCuentasCont" xml:space="preserve">
+    <value>Abrir Cuentas Cont.</value>
+  </data>
+  <data name="AbrirCuentasContTTT" xml:space="preserve">
+    <value>Abre la Ventana de Cuentas Contables para creación, modificación o eliminación.</value>
+  </data>
+  <data name="AbrirDocCont" xml:space="preserve">
+    <value>Abrir Documentos Cont.</value>
+  </data>
+  <data name="AbrirDocContTTT" xml:space="preserve">
+    <value>Abre la Ventana de Documentos Contables para creación, modificación o eliminación.</value>
+  </data>
+  <data name="AbrirPerfil" xml:space="preserve">
+    <value>Abrir Perfil</value>
+  </data>
+  <data name="AbrirPerfilTTT" xml:space="preserve">
+    <value>Abre el perfil actualmente seleccionado para consultar o modificar.</value>
+  </data>
+  <data name="AbrirUsuario" xml:space="preserve">
+    <value>Abrir Usuario</value>
+  </data>
+  <data name="AbrirUsuarioTTT" xml:space="preserve">
+    <value>Abre el Usuario actual para consulta y modificación.</value>
+  </data>
+  <data name="AceptarMnu" xml:space="preserve">
+    <value>&amp;Aceptar</value>
+  </data>
+  <data name="AcercaDe" xml:space="preserve">
+    <value>Acerca De</value>
+  </data>
+  <data name="ActividadEconomica" xml:space="preserve">
+    <value>Actividad Económica</value>
+  </data>
+  <data name="ActualizacionInternet" xml:space="preserve">
+    <value>Actualización Internet</value>
+  </data>
+  <data name="ActualizacionInternetTTT" xml:space="preserve">
+    <value>Habilita o deshabilita la actualización por Internet.</value>
+  </data>
+  <data name="ActualizaDesdeInternet" xml:space="preserve">
+    <value>Actualiza desde Internet</value>
+  </data>
+  <data name="AdminPan" xml:space="preserve">
+    <value>Administrador Panorama.Net</value>
+  </data>
+  <data name="AgruCostos" xml:space="preserve">
+    <value>Agrupador de Costos</value>
+  </data>
+  <data name="AgrupadoresCostos" xml:space="preserve">
+    <value>Agrupadores de Costos</value>
+  </data>
+  <data name="AliasStr" xml:space="preserve">
+    <value>Alias</value>
+  </data>
+  <data name="AplicacionesMnu" xml:space="preserve">
+    <value>&amp;Aplicaciones</value>
+  </data>
+  <data name="App" xml:space="preserve">
+    <value>Aplicación</value>
+  </data>
+  <data name="Apps" xml:space="preserve">
+    <value>Aplicaciones</value>
+  </data>
+  <data name="ArrayCero" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="AsignarCarpeta" xml:space="preserve">
+    <value>Asignar Carpeta</value>
+  </data>
+  <data name="AsignarCarpetas" xml:space="preserve">
+    <value>Asignar Carpetas</value>
+  </data>
+  <data name="AsignarCarpetaTTT" xml:space="preserve">
+    <value>Asigna una Carpeta al Usuario actual.</value>
+  </data>
+  <data name="AsignarPerfil" xml:space="preserve">
+    <value>Asignar Perfil</value>
+  </data>
+  <data name="AsignarPerfiles" xml:space="preserve">
+    <value>Asignar Perfiles</value>
+  </data>
+  <data name="AsignarPerfilTTT" xml:space="preserve">
+    <value>Asigna un Perfil al Usuario actual.</value>
+  </data>
+  <data name="CancelarMnu" xml:space="preserve">
+    <value>&amp;Cancelar</value>
+  </data>
+  <data name="CantLicenciada" xml:space="preserve">
+    <value>Cantidad Licenciada</value>
+  </data>
+  <data name="Carpeta" xml:space="preserve">
+    <value>Carpeta</value>
+  </data>
+  <data name="Carpetas" xml:space="preserve">
+    <value>Carpetas</value>
+  </data>
+  <data name="CentrosUtilidad" xml:space="preserve">
+    <value>Centros de Utilidad</value>
+  </data>
+  <data name="CenUtil" xml:space="preserve">
+    <value>Centro Utilidad</value>
+  </data>
+  <data name="ClasificacionFiscal" xml:space="preserve">
+    <value>Clasificación Fiscal</value>
+  </data>
+  <data name="ConfContraseñaMnu" xml:space="preserve">
+    <value>C&amp;onfirmar Contraseña</value>
+  </data>
+  <data name="ConTercero" xml:space="preserve">
+    <value>Con Tercero</value>
+  </data>
+  <data name="ContRama" xml:space="preserve">
+    <value>Contraer Rama</value>
+  </data>
+  <data name="Contrasena" xml:space="preserve">
+    <value>Contraseña</value>
+  </data>
+  <data name="ContTodo" xml:space="preserve">
+    <value>Contraer Todo</value>
+  </data>
+  <data name="Copyright" xml:space="preserve">
+    <value>Copyright</value>
+  </data>
+  <data name="CopyrightOPT" xml:space="preserve">
+    <value>Copyright OPTIMUSOFT</value>
+  </data>
+  <data name="CrearCarpeta" xml:space="preserve">
+    <value>Crear Carpeta</value>
+  </data>
+  <data name="CrearCarpetaTTT" xml:space="preserve">
+    <value>Crea una nueva Carpeta.</value>
+  </data>
+  <data name="CrearCentroUtil" xml:space="preserve">
+    <value>Crear Centro Utilidad</value>
+  </data>
+  <data name="CrearCentroUtilTTT" xml:space="preserve">
+    <value>Crea un nuevo Centro de Utilidad.</value>
+  </data>
+  <data name="CrearPerfil" xml:space="preserve">
+    <value>Crear Perfil</value>
+  </data>
+  <data name="CrearPerfilTTT" xml:space="preserve">
+    <value>Crea un nuevo Perfil para la Aplicación seleccionada.</value>
+  </data>
+  <data name="CrearUsuario" xml:space="preserve">
+    <value>Crear Usuario</value>
+  </data>
+  <data name="CrearUsuarioTTT" xml:space="preserve">
+    <value>Crea un nuevo Usuario.</value>
+  </data>
+  <data name="Credito" xml:space="preserve">
+    <value>Cr</value>
+  </data>
+  <data name="CtaContabilidad" xml:space="preserve">
+    <value>Cuenta de Contabilidad: </value>
+  </data>
+  <data name="CtasContabilidad" xml:space="preserve">
+    <value>Cuentas de Contabilidad</value>
+  </data>
+  <data name="Debito" xml:space="preserve">
+    <value>Db</value>
+  </data>
+  <data name="DefApp" xml:space="preserve">
+    <value>Definición Aplicación</value>
+  </data>
+  <data name="Descripcion" xml:space="preserve">
+    <value>Descripción</value>
+  </data>
+  <data name="DeshabilitarActuInternet" xml:space="preserve">
+    <value>Deshabilitar Actualizacion Internet</value>
+  </data>
+  <data name="DeshabilitarOrigen" xml:space="preserve">
+    <value>Deshabilitar Origen</value>
+  </data>
+  <data name="DiaMesAno" xml:space="preserve">
+    <value>dd/MM/yyyy</value>
+  </data>
+  <data name="DosPuntosEspacio" xml:space="preserve">
+    <value>: </value>
+  </data>
+  <data name="Edicion" xml:space="preserve">
+    <value>Edición</value>
+  </data>
+  <data name="EsAgenteRetenedor" xml:space="preserve">
+    <value>Es Agente Retenedor</value>
+  </data>
+  <data name="EsAutorretenedor" xml:space="preserve">
+    <value>Es Autorretenedor</value>
+  </data>
+  <data name="EsGranContribuyente" xml:space="preserve">
+    <value>Es Gran Contribuyente</value>
+  </data>
+  <data name="EsIvaRegimenComun" xml:space="preserve">
+    <value>Es Iva Régimen Común</value>
+  </data>
+  <data name="Espacio" xml:space="preserve">
+    <value> </value>
+  </data>
+  <data name="EsRetenedorIca" xml:space="preserve">
+    <value>Es Retenedor ICA</value>
+  </data>
+  <data name="EsSujetoRetefuente" xml:space="preserve">
+    <value>Es Sujeto Retefuente</value>
+  </data>
+  <data name="EstaActiva" xml:space="preserve">
+    <value>Esta Activa</value>
+  </data>
+  <data name="EstaActivaInterr" xml:space="preserve">
+    <value>Esta Activa?</value>
+  </data>
+  <data name="EstaActivo" xml:space="preserve">
+    <value>Esta Activo</value>
+  </data>
+  <data name="Estacion" xml:space="preserve">
+    <value>Estación: </value>
+  </data>
+  <data name="Estado" xml:space="preserve">
+    <value>Estado</value>
+  </data>
+  <data name="EstaHabilitada" xml:space="preserve">
+    <value>Esta Habilitada?</value>
+  </data>
+  <data name="EsTerminal" xml:space="preserve">
+    <value>Es Terminal</value>
+  </data>
+  <data name="ExigeTercero" xml:space="preserve">
+    <value>Exige Tercero</value>
+  </data>
+  <data name="ExpRama" xml:space="preserve">
+    <value>Expandir Rama</value>
+  </data>
+  <data name="ExpTodo" xml:space="preserve">
+    <value>Expandir Todo</value>
+  </data>
+  <data name="Fecha" xml:space="preserve">
+    <value>Fecha: </value>
+  </data>
+  <data name="FechaActivacion" xml:space="preserve">
+    <value>Fecha Activación</value>
+  </data>
+  <data name="FechaActualizacion" xml:space="preserve">
+    <value>Fecha Actualización</value>
+  </data>
+  <data name="FechaCreacion" xml:space="preserve">
+    <value>Fecha Creación</value>
+  </data>
+  <data name="FechaExpiracionMnu" xml:space="preserve">
+    <value>&amp;Fecha Expiración</value>
+  </data>
+  <data name="FechaInstalacion" xml:space="preserve">
+    <value>Fecha Instalación</value>
+  </data>
+  <data name="FechaLicenciamiento" xml:space="preserve">
+    <value>Fecha Licenciamiento</value>
+  </data>
+  <data name="FechaUltimoCambio" xml:space="preserve">
+    <value>Fecha Ultimo Cambio</value>
+  </data>
+  <data name="Grupo" xml:space="preserve">
+    <value>Grupo</value>
+  </data>
+  <data name="FechaCrea" xml:space="preserve">
+    <value>Fecha de creación</value>
+  </data>
+  <data name="Guion" xml:space="preserve">
+    <value>-</value>
+  </data>
+  <data name="Habilitar" xml:space="preserve">
+    <value>Habilitar</value>
+  </data>
+  <data name="HabilitarActuInternet" xml:space="preserve">
+    <value>Habilitar Actualizacion Internet</value>
+  </data>
+  <data name="HabilitarOrigen" xml:space="preserve">
+    <value>Habilitar Origen</value>
+  </data>
+  <data name="HabilitarTTT" xml:space="preserve">
+    <value>Habilita o deshabilita el Origen Seleccionado.</value>
+  </data>
+  <data name="Id" xml:space="preserve">
+    <value>Id.</value>
+  </data>
+  <data name="IdApp" xml:space="preserve">
+    <value>Id. Aplicación</value>
+  </data>
+  <data name="IdCarpeta" xml:space="preserve">
+    <value>Id. Carpeta</value>
+  </data>
+  <data name="IdCentroUtil" xml:space="preserve">
+    <value>Id. Centro Utilidad</value>
+  </data>
+  <data name="IdCuenta" xml:space="preserve">
+    <value>Id. Cuenta</value>
+  </data>
+  <data name="Identificacion" xml:space="preserve">
+    <value>Identificación</value>
+  </data>
+  <data name="IdPerfil" xml:space="preserve">
+    <value>Id. Perfil</value>
+  </data>
+  <data name="IdTerceroCentroUtil" xml:space="preserve">
+    <value>Id. Tercero Centro Utilidad</value>
+  </data>
+  <data name="IdTerceroRepLegal" xml:space="preserve">
+    <value>Id. Tercero Representante Legal</value>
+  </data>
+  <data name="IdUsuario" xml:space="preserve">
+    <value>Id. Usuario</value>
+  </data>
+  <data name="IdUsuarioMnu" xml:space="preserve">
+    <value>Id. &amp;Usuario</value>
+  </data>
+  <data name="LaEmpresa" xml:space="preserve">
+    <value>La Empresa</value>
+  </data>
+  <data name="Licencia" xml:space="preserve">
+    <value>Licencia</value>
+  </data>
+  <data name="Licenciamiento" xml:space="preserve">
+    <value>Licenciamiento</value>
+  </data>
+  <data name="Mascara" xml:space="preserve">
+    <value>Mascara</value>
+  </data>
+  <data name="MascaraAgruCostos" xml:space="preserve">
+    <value>Mascara Agrupadores de Costo</value>
+  </data>
+  <data name="NivelCapturaIng" xml:space="preserve">
+    <value>Nivel Captura de Ingresos</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="NomApp" xml:space="preserve">
+    <value>Nombre Aplicación</value>
+  </data>
+  <data name="Nombre" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="Nombre1Agru" xml:space="preserve">
+    <value>Nombre Nivel 1 Agrupador</value>
+  </data>
+  <data name="Nombre2Agru" xml:space="preserve">
+    <value>Nombre Nivel 2 Agrupador</value>
+  </data>
+  <data name="Nombre3Agru" xml:space="preserve">
+    <value>Nombre Nivel 3 Agrupador</value>
+  </data>
+  <data name="Nombre4Agru" xml:space="preserve">
+    <value>Nombre Nivel 4 Agrupador</value>
+  </data>
+  <data name="Nombre5Agru" xml:space="preserve">
+    <value>Nombre Nivel 5 Agrupador</value>
+  </data>
+  <data name="NombreMnu" xml:space="preserve">
+    <value>&amp;Nombre</value>
+  </data>
+  <data name="NomCarpeta" xml:space="preserve">
+    <value>Nombre carpeta</value>
+  </data>
+  <data name="NomCentroUtil" xml:space="preserve">
+    <value>Nombre Centro Utilidad</value>
+  </data>
+  <data name="NomCia" xml:space="preserve">
+    <value>Nombre de la compañía</value>
+  </data>
+  <data name="NomCuenta" xml:space="preserve">
+    <value>Nombre Cuenta</value>
+  </data>
+  <data name="NomOrigen" xml:space="preserve">
+    <value>Nombre Origen</value>
+  </data>
+  <data name="NomPerfil" xml:space="preserve">
+    <value>Nombre Perfil</value>
+  </data>
+  <data name="NomProducto" xml:space="preserve">
+    <value>Nombre de producto</value>
+  </data>
+  <data name="NomTerceroCentroUtil" xml:space="preserve">
+    <value>Nombre Tercero Centro Utilidad</value>
+  </data>
+  <data name="NomTerceroRepLegal" xml:space="preserve">
+    <value>Nombre Tercero Representante Legal</value>
+  </data>
+  <data name="NomUsuario" xml:space="preserve">
+    <value>Nombre Usuario</value>
+  </data>
+  <data name="NuevaContrasenaMnu" xml:space="preserve">
+    <value>&amp;Nueva Contraseña</value>
+  </data>
+  <data name="Origenes" xml:space="preserve">
+    <value>Origenes</value>
+  </data>
+  <data name="Panorama" xml:space="preserve">
+    <value>Panorama.Net</value>
+  </data>
+  <data name="Perfil" xml:space="preserve">
+    <value>Perfil</value>
+  </data>
+  <data name="Perfiles" xml:space="preserve">
+    <value>Perfiles</value>
+  </data>
+  <data name="PerfilTTT" xml:space="preserve">
+    <value>Modifica y suprime el perfil actualmente seleccioando.</value>
+  </data>
+  <data name="Permisos" xml:space="preserve">
+    <value>Permisos</value>
+  </data>
+  <data name="PrefLicenciaApp" xml:space="preserve">
+    <value>Prefijo Licencia Aplicación</value>
+  </data>
+  <data name="PrefLicenciaEdicion" xml:space="preserve">
+    <value>Prefijo Licencia Edición</value>
+  </data>
+  <data name="PrefTablasBD" xml:space="preserve">
+    <value>Prefijo Tablas BD</value>
+  </data>
+  <data name="Producto" xml:space="preserve">
+    <value>Producto</value>
+  </data>
+  <data name="ProfesionesMnu" xml:space="preserve">
+    <value>&amp;Profesiones</value>
+  </data>
+  <data name="Propiedad" xml:space="preserve">
+    <value>Propiedad</value>
+  </data>
+  <data name="RazonSocial" xml:space="preserve">
+    <value>Razón Social</value>
+  </data>
+  <data name="RepLegal" xml:space="preserve">
+    <value>Representante Legal</value>
+  </data>
+  <data name="Si" xml:space="preserve">
+    <value>Si</value>
+  </data>
+  <data name="SoloCarpetasActivas" xml:space="preserve">
+    <value>Solo Carpetas Activas</value>
+  </data>
+  <data name="SoloCarpetasActivasTTT" xml:space="preserve">
+    <value>Muestra solo las Carpetas Activas.</value>
+  </data>
+  <data name="SoloUsuariosActivos" xml:space="preserve">
+    <value>Solo Usuarios Activos</value>
+  </data>
+  <data name="SoloUsuariosActivosTTT" xml:space="preserve">
+    <value>Muestra solo los Usuarios activos.</value>
+  </data>
+  <data name="SuprimirCarpeta" xml:space="preserve">
+    <value>Suprimir Carpeta</value>
+  </data>
+  <data name="SuprimirCarpetaTTT" xml:space="preserve">
+    <value>Suprime la Carpeta actual.</value>
+  </data>
+  <data name="SuprimirCentroUtil" xml:space="preserve">
+    <value>Suprimir Centro Utilidad</value>
+  </data>
+  <data name="SuprimirCentroUtilTTT" xml:space="preserve">
+    <value>Suprime el Centro de Utilidad actual.</value>
+  </data>
+  <data name="SuprimirPerfil" xml:space="preserve">
+    <value>Suprimir Perfil</value>
+  </data>
+  <data name="SuprimirPerfilTTT" xml:space="preserve">
+    <value>Suprime el perfil actualmente seleccionado.</value>
+  </data>
+  <data name="SuprimirUsuario" xml:space="preserve">
+    <value>Suprimir Usuario</value>
+  </data>
+  <data name="SuprimirUsuarioTTT" xml:space="preserve">
+    <value>Suprime el Usuario actual.</value>
+  </data>
+  <data name="TablasAuxiliaresMnu" xml:space="preserve">
+    <value>&amp;Tablas Auxiliares</value>
+  </data>
+  <data name="TieneAccionesPermitidas" xml:space="preserve">
+    <value>Tiene acciones permitidas: </value>
+  </data>
+  <data name="Tipo" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="TipoCambio" xml:space="preserve">
+    <value>&amp;Tipo Cambio</value>
+  </data>
+  <data name="TipoCuenta" xml:space="preserve">
+    <value>Tipo Cuenta</value>
+  </data>
+  <data name="TipoImp" xml:space="preserve">
+    <value>Tipo Imp.</value>
+  </data>
+  <data name="TipoImputacion" xml:space="preserve">
+    <value>Tipo de Imputación</value>
+  </data>
+  <data name="TipoLicenciamiento" xml:space="preserve">
+    <value>Tipo Licenciamiento</value>
+  </data>
+  <data name="TipoOrigenInstancia" xml:space="preserve">
+    <value>Tipo Origen Instancia</value>
+  </data>
+  <data name="Ubicacion" xml:space="preserve">
+    <value>Ubicación</value>
+  </data>
+  <data name="UbicacionesMnu" xml:space="preserve">
+    <value>&amp;Ubicaciones Geográficas (Paises-Dptos-Ciudades)</value>
+  </data>
+  <data name="UsaCarpetas" xml:space="preserve">
+    <value>Usa Carpetas</value>
+  </data>
+  <data name="Usuario" xml:space="preserve">
+    <value>Usuario</value>
+  </data>
+  <data name="Usuarios" xml:space="preserve">
+    <value>Usuarios</value>
+  </data>
+  <data name="Valor" xml:space="preserve">
+    <value>Valor</value>
+  </data>
+  <data name="Ver" xml:space="preserve">
+    <value> Versión</value>
+  </data>
+  <data name="Windows" xml:space="preserve">
+    <value>Windows</value>
+  </data>
+  <data name="CerrarBtn" xml:space="preserve">
+    <value>C&amp;errar</value>
+  </data>
+  <data name="HabilitarOrigenTTT" xml:space="preserve">
+    <value>Habilita el Origen seleccionado</value>
+  </data>
+  <data name="DeshabilitarOrigenTTT" xml:space="preserve">
+    <value>Deshabilta el Origen seleccionado</value>
+  </data>
+  <data name="DeshabilitarActuInternetTTT" xml:space="preserve">
+    <value>Deshabilita las actualizaciones por Internet al Origen seleccionado</value>
+  </data>
+  <data name="HabilitarActuInternetTTT" xml:space="preserve">
+    <value>Habilita las actualizaciones por Internet al Origen seleccionado</value>
+  </data>
+  <data name="ImpoCtasContMnu" xml:space="preserve">
+    <value>Importar Cuentas Contabilidad</value>
+  </data>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="imgLogOn" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\LogOn.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="SeleccionarFirma" xml:space="preserve">
+    <value>Seleccionar Firma</value>
+  </data>
+  <data name="TipoArchFirma" xml:space="preserve">
+    <value>Archivos de imágen(*.jpg)|*.jpg</value>
+  </data>
+  <data name="ElimFirma" xml:space="preserve">
+    <value>&amp;Eliminar Firma</value>
+  </data>
+  <data name="ImporFirma" xml:space="preserve">
+    <value>&amp;Importar Firma</value>
+  </data>
+  <data name="MensPrueEmail" xml:space="preserve">
+    <value>Este es un correo de prueba enviado desde Orión</value>
+  </data>
+  <data name="SubjeEmail" xml:space="preserve">
+    <value>Prueba Orión</value>
+  </data>
+  <data name="ActAdmin" xml:space="preserve">
+    <value>La actualización del Administrador de Panorama.Net esta en curso !</value>
+  </data>
+  <data name="ClasFiscalYAgru" xml:space="preserve">
+    <value>Clasificación Fiscal y Agrupadores</value>
+  </data>
+  <data name="CtaCorreo" xml:space="preserve">
+    <value>Cuenta Correo</value>
+  </data>
+  <data name="eMailDestino" xml:space="preserve">
+    <value>eMail de Destino</value>
+  </data>
+  <data name="eMailOrigen" xml:space="preserve">
+    <value>eMail de Origen</value>
+  </data>
+  <data name="EnvCorreoPrueba" xml:space="preserve">
+    <value>Enviar Correo de Prueba</value>
+  </data>
+  <data name="FirmaRepLegal" xml:space="preserve">
+    <value>Firma Representante Legal</value>
+  </data>
+  <data name="HabilitarTLS_SSL" xml:space="preserve">
+    <value>Habilitar TLS/SSL</value>
+  </data>
+  <data name="ImpFirma" xml:space="preserve">
+    <value>Importar Firma</value>
+  </data>
+  <data name="InfGral" xml:space="preserve">
+    <value>Información General</value>
+  </data>
+  <data name="Informe" xml:space="preserve">
+    <value>Informe</value>
+  </data>
+  <data name="InsAdmin" xml:space="preserve">
+    <value>La instalación inicial del Administrador de Panorama.Net esta en curso !</value>
+  </data>
+  <data name="IntTandas" xml:space="preserve">
+    <value>Intervalo entre Tandas</value>
+  </data>
+  <data name="Logo" xml:space="preserve">
+    <value>Logotipo</value>
+  </data>
+  <data name="MensTanda" xml:space="preserve">
+    <value>Mensajes por Tanda</value>
+  </data>
+  <data name="minutos" xml:space="preserve">
+    <value>minutos</value>
+  </data>
+  <data name="Puerto" xml:space="preserve">
+    <value>Puerto</value>
+  </data>
+  <data name="ReqAutenticacion" xml:space="preserve">
+    <value>Requiere Autenticación</value>
+  </data>
+  <data name="ServidorCorreo" xml:space="preserve">
+    <value>Servidor de Correo</value>
+  </data>
+  <data name="Version" xml:space="preserve">
+    <value>Versión: </value>
+  </data>
+  <data name="ResBk" xml:space="preserve">
+    <value>Restaura Copia de Seguridad</value>
+  </data>
+</root>
